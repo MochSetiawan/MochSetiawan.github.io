@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mochamad Fahri Setiawan — Classic Mac OS Portfolio</title>
+
+  <!-- Google Fonts: Baloo 2 & Fredoka (Rounded Geometric Headings) + Inter & Space Mono (Body & Terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & MONOCHROME PALETTE (CLASSIC MAC OS 1-BIT AESTHETIC)
+       ========================================================================== */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #c8c8c8;
+      --bg-dither-base: #e2e2e2;
+      --fg-primary: #000000;
+      --fg-inverse: #ffffff;
+      --border-color: #000000;
+      --shadow-color: #000000;
+      --border-width: 3px;
+      --shadow-offset: 6px;
+      --shadow-offset-sm: 4px;
+
+      /* Retro Pixel Cursors (Inline SVG Data URIs) */
+      --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 20 24'%3E%3Cpath d='M1 1v18l4.5-4.5 3.2 7.2 2.8-1.2-3.2-7.2H15L1 1z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") 1 1, auto;
+      --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'%3E%3Cpath d='M7 2h3v7h2V7h3v2h2v2h2v7l-2 4H7l-4-6 2-2 2 2V2z' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 7 2, pointer;
+      --cursor-wait: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 20 24'%3E%3Crect x='2' y='1' width='16' height='3' fill='%23000'/%3E%3Crect x='2' y='20' width='16' height='3' fill='%23000'/%3E%3Cpath d='M4 4h12v4l-4 4 4 4v4H4v-4l4-4-4-4V4z' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 10 12, wait;
+      --cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M5 8V4h2v4h2V3h2v5h2V4h2v5h2v6l-2 4H6l-3-5V9h2z' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 11 11, grab;
+    }
+
+    /* Dark Mode (Monochrome Invert) */
+    html.dark-mode {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #2e2e2e;
+      --bg-dither-base: #1c1c1c;
+      --fg-primary: #ffffff;
+      --fg-inverse: #000000;
+      --border-color: #ffffff;
+      --shadow-color: #ffffff;
+    }
+
+    /* Glitch transition when toggling Dark Mode */
+    html.glitch-transition,
+    html.glitch-transition * {
+      animation: retroGlitch 300ms steps(4) !important;
+    }
+
+    @keyframes retroGlitch {
+      0% { transform: translate(0, 0); filter: invert(0); }
+      25% { transform: translate(-4px, 2px); filter: invert(1); }
+      50% { transform: translate(4px, -2px); filter: invert(0); }
+      75% { transform: translate(-2px, -1px); filter: invert(1); }
+      100% { transform: translate(0, 0); filter: invert(0); }
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important; /* Strict square corners everywhere */
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-primary);
+      color: var(--fg-primary);
+      cursor: var(--cursor-default);
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--fg-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Baloo 2', 'Fredoka', sans-serif;
+      font-weight: 800;
+      line-height: 1.08;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .font-mono-retro {
+      font-family: 'Space Mono', monospace;
+    }
+
+    a, button, [role="button"], input, textarea, .interactive {
+      cursor: var(--cursor-pointer);
+    }
+
+    /* Thick Dashed Keyboard Focus Outline (Accessibility) */
+    :focus-visible {
+      outline: 3px dashed var(--fg-primary) !important;
+      outline-offset: 3px !important;
+    }
+
+    /* Custom Monochrome Scrollbar */
+    ::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+      border-left: 3px solid var(--border-color);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-secondary);
+      border: 3px solid var(--border-color);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--fg-primary);
+    }
+
+    /* ==========================================================================
+       3. HALFTONE / DITHER PATTERNS & SECTION LAYOUTS
+       ========================================================================== */
+    .section-plain {
+      background-color: var(--bg-primary);
+      border-bottom: var(--border-width) solid var(--border-color);
+      position: relative;
+    }
+
+    /* Classic 1-bit Pixel Checkerboard Dither Pattern */
+    .section-dither {
+      background-color: var(--bg-primary);
+      background-image:
+        linear-gradient(45deg, var(--bg-dither-base) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--bg-dither-base) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--bg-dither-base) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--bg-dither-base) 75%);
+      background-size: 4px 4px;
+      background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+      border-bottom: var(--border-width) solid var(--border-color);
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .section-pad {
+      padding: 4.5rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .section-pad {
+        padding: 5.5rem 0;
+      }
+    }
+
+    /* ==========================================================================
+       4. CLASSIC MAC OS BUTTONS & WINDOW CARDS
+       ========================================================================== */
+    .mac-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--bg-secondary);
+      color: var(--fg-primary);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset-sm) var(--shadow-offset-sm) 0 var(--shadow-color);
+      padding: 0.65rem 1.25rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 120ms steps(2), box-shadow 120ms steps(2), background-color 120ms steps(2), color 120ms steps(2);
+      user-select: none;
+      min-height: 44px;
+    }
+
+    .mac-btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--shadow-color);
+    }
+
+    .mac-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0 0 0 var(--shadow-color);
+    }
+
+    .mac-btn-white {
+      background-color: var(--bg-primary);
+      color: var(--fg-primary);
+    }
+
+    .mac-btn-black {
+      background-color: var(--fg-primary);
+      color: var(--fg-inverse);
+    }
+
+    /* Retro Window Card */
+    .mac-window {
+      background-color: var(--bg-primary);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
+      transition: transform 150ms steps(3), box-shadow 150ms steps(3);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .mac-window:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 10px 10px 0 var(--shadow-color);
+    }
+
+    .mac-window:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--shadow-color);
+    }
+
+    /* Window Title Bar */
+    .mac-titlebar {
+      background-color: var(--bg-secondary);
+      border-bottom: var(--border-width) solid var(--border-color);
+      padding: 0.45rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 36px;
+      user-select: none;
+    }
+
+    .mac-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .mac-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50% !important; /* Classic Mac titlebar circles */
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-primary);
+      padding: 0;
+      display: inline-block;
+      transition: background-color 100ms steps(2);
+    }
+
+    .mac-dot:hover {
+      background-color: var(--fg-primary);
+    }
+
+    .mac-title-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.01em;
+    }
+
+    .mac-title-spacer {
+      width: 32px;
+      flex-shrink: 0;
+    }
+
+    .mac-window-body {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimized Window State */
+    .mac-window.is-minimized .mac-window-body {
+      display: none;
+    }
+    .mac-window.is-minimized .mac-titlebar {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       5. BOOT SCREEN (CLASSIC MAC OS STARTUP)
+       ========================================================================== */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-dither-base);
+      background-image:
+        linear-gradient(45deg, #c8c8c8 25%, transparent 25%),
+        linear-gradient(-45deg, #c8c8c8 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #c8c8c8 75%),
+        linear-gradient(-45deg, transparent 75%, #c8c8c8 75%);
+      background-size: 4px 4px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      cursor: var(--cursor-wait);
+    }
+
+    #boot-screen.boot-hidden {
+      display: none;
+    }
+
+    .boot-dialog {
+      background: #ffffff;
+      color: #000000;
+      border: 3px solid #000000;
+      box-shadow: 8px 8px 0 #000000;
+      padding: 2rem 2.25rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .boot-progress-track {
+      width: 100%;
+      height: 22px;
+      border: 3px solid #000000;
+      background: #ffffff;
+      padding: 2px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2px;
+      margin: 1rem 0 0.75rem;
+    }
+
+    .boot-block {
+      background: transparent;
+      height: 100%;
+    }
+
+    .boot-block.filled {
+      background: #000000;
+    }
+
+    /* ==========================================================================
+       6. TOP NAVBAR & SCROLLSPY
+       ========================================================================== */
+    .mac-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg-secondary);
+      border-bottom: var(--border-width) solid var(--border-color);
+      width: 100%;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--fg-primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.25rem 0.4rem;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--fg-primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.7rem;
+      border: 2px solid transparent;
+      transition: background-color 100ms steps(2), color 100ms steps(2);
+    }
+
+    .nav-link:hover {
+      border-color: var(--border-color);
+      background-color: var(--bg-primary);
+    }
+
+    /* Active ScrollSpy Item (Inverted Black Box) */
+    .nav-link.active {
+      background-color: var(--fg-primary);
+      color: var(--fg-inverse);
+      border-color: var(--fg-primary);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-toggle-btn {
+      background: var(--bg-primary);
+      color: var(--fg-primary);
+      border: 2px solid var(--border-color);
+      padding: 0.28rem 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-height: 32px;
+    }
+
+    .nav-toggle-btn:hover,
+    .nav-toggle-btn[aria-pressed="true"] {
+      background: var(--fg-primary);
+      color: var(--fg-inverse);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    @media (min-width: 860px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-primary);
+      border-top: var(--border-width) solid var(--border-color);
+      padding: 0.75rem 1.25rem 1rem;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .mobile-drawer .nav-link {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border: 2px solid var(--border-color);
+    }
+
+    /* ==========================================================================
+       7. HERO SECTION & RETRO MASCOT ANIMATIONS
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 3rem 0 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        padding: 4.5rem 0 3.5rem;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 5.2vw, 4.1rem);
+      font-weight: 800;
+      margin: 0.65rem 0 1rem;
+      word-break: break-word;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 0.55em;
+      height: 0.9em;
+      background-color: var(--fg-primary);
+      vertical-align: baseline;
+      margin-left: 3px;
+      animation: blinkCursor 700ms steps(2) infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-role-box {
+      display: inline-block;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      padding: 0.35rem 0.75rem;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Mascot Floating Dots Animation */
+    @keyframes floatDots {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .mascot-dot-1 { animation: floatDots 1.8s steps(3) infinite; }
+    .mascot-dot-2 { animation: floatDots 2.2s steps(3) 0.4s infinite; }
+    .mascot-dot-3 { animation: floatDots 2.0s steps(3) 0.8s infinite; }
+
+    /* Mascot Hover Wobble */
+    .mascot-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .mascot-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      transition: transform 150ms steps(3);
+    }
+
+    .mascot-svg:hover {
+      animation: mascotWobble 320ms steps(3) infinite;
+    }
+
+    @keyframes mascotWobble {
+      0% { transform: rotate(0deg); }
+      33% { transform: rotate(-2.5deg); }
+      66% { transform: rotate(2.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ==========================================================================
+       8. QUICK LINKS BAR (INSPIRED BY WEBFLOW MAC TEMPLATE)
+       ========================================================================== */
+    .quick-links-wrap {
+      padding-bottom: 2.5rem;
+    }
+
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
+      background-color: var(--bg-secondary);
+    }
+
+    @media (min-width: 768px) {
+      .quick-links-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .quick-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.1rem;
+      background-color: var(--bg-secondary);
+      color: var(--fg-primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-right: var(--border-width) solid var(--border-color);
+      border-bottom: var(--border-width) solid var(--border-color);
+      transition: background-color 100ms steps(2), color 100ms steps(2);
+    }
+
+    .quick-link-item:nth-child(2n) {
+      border-right: none;
+    }
+
+    .quick-link-item:nth-child(n+3) {
+      border-bottom: none;
+    }
+
+    @media (min-width: 768px) {
+      .quick-link-item {
+        border-bottom: none;
+      }
+      .quick-link-item:nth-child(2n) {
+        border-right: var(--border-width) solid var(--border-color);
+      }
+      .quick-link-item:last-child {
+        border-right: none;
+      }
+    }
+
+    .quick-link-item:hover {
+      background-color: var(--fg-primary);
+      color: var(--fg-inverse);
+    }
+
+    /* ==========================================================================
+       9. SKILLS GRID, SEGMENTED SKILL BARS & TOOLTIPS
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Segmented 10-Block Skill Bar */
+    .skill-meter-wrap {
+      margin: 0.9rem 0 1rem;
+    }
+
+    .skill-meter-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .skill-blocks {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+      border: 2px solid var(--border-color);
+      padding: 3px;
+      background-color: var(--bg-primary);
+      height: 20px;
+    }
+
+    .skill-block {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      height: 100%;
+    }
+
+    .skill-block.active {
+      background-color: var(--fg-primary);
+    }
+
+    /* Square Tech Badges with Classic Mac Tooltip */
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .tech-badge {
+      position: relative;
+      display: inline-block;
+      background-color: var(--bg-primary);
+      color: var(--fg-primary);
+      border: 2px solid var(--border-color);
+      padding: 0.22rem 0.55rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: background-color 100ms steps(2), color 100ms steps(2);
+    }
+
+    .tech-badge:hover {
+      background-color: var(--fg-primary);
+      color: var(--fg-inverse);
+    }
+
+    .tech-badge::after {
+      content: attr(data-level);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--bg-primary);
+      color: var(--fg-primary);
+      border: 2px solid var(--border-color);
+      box-shadow: 3px 3px 0 var(--shadow-color);
+      padding: 0.18rem 0.45rem;
+      font-size: 0.68rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 20;
+    }
+
+    .tech-badge:hover::after {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       10. PROJECTS GRID & GRAYSCALE THUMBNAILS
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 155px;
+      border-bottom: var(--border-width) solid var(--border-color);
+      background-color: var(--bg-secondary);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: grayscale(100%) contrast(115%);
+    }
+
+    /* ==========================================================================
+       11. CERTIFICATIONS & TIMELINE (CLASSIC MAC FINDER EXPLORER)
+       ========================================================================== */
+    .finder-toolbar {
+      background-color: var(--bg-primary);
+      border-bottom: 2px solid var(--border-color);
+      padding: 0.5rem 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .finder-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .finder-tab {
+      background: var(--bg-secondary);
+      color: var(--fg-primary);
+      border: 2px solid var(--border-color);
+      padding: 0.25rem 0.6rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .finder-tab.active,
+    .finder-tab:hover {
+      background: var(--fg-primary);
+      color: var(--fg-inverse);
+    }
+
+    .finder-row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-color);
+      background: var(--bg-primary);
+      transition: background-color 100ms steps(2), color 100ms steps(2);
+    }
+
+    .finder-row:last-child {
+      border-bottom: none;
+    }
+
+    .finder-row:hover {
+      background: var(--fg-primary);
+      color: var(--fg-inverse);
+    }
+
+    .finder-row:hover svg {
+      stroke: var(--fg-inverse);
+    }
+
+    /* ==========================================================================
+       12. BLOG / WRITEUPS (STACKED OVERLAPPING DRAGGABLE WINDOWS)
+       ========================================================================== */
+    .blog-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .blog-stage {
+        display: block;
+        min-height: 520px;
+        margin-top: 1.5rem;
+      }
+
+      .blog-card-draggable {
+        position: absolute;
+        width: 48%;
+        max-width: 500px;
+      }
+
+      .blog-card-draggable[data-slot="0"] { top: 0px; left: 0%; z-index: 4; }
+      .blog-card-draggable[data-slot="1"] { top: 55px; left: 48%; z-index: 3; }
+      .blog-card-draggable[data-slot="2"] { top: 210px; left: 6%; z-index: 5; }
+      .blog-card-draggable[data-slot="3"] { top: 255px; left: 51%; z-index: 2; }
+    }
+
+    .blog-card-draggable .mac-titlebar {
+      cursor: var(--cursor-grab);
+    }
+
+    /* ==========================================================================
+       13. CONTACT & MINI RETRO TERMINAL
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .terminal-screen {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.84rem;
+      padding: 1rem;
+      min-height: 290px;
+      max-height: 340px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .terminal-output {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+      word-break: break-word;
+    }
+
+    .terminal-input-line {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-top: 1px dashed #666666;
+      padding-top: 0.5rem;
+    }
+
+    .terminal-input {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.84rem;
+      width: 100%;
+      outline: none;
+    }
+
+    .cmd-chip {
+      background: var(--bg-secondary);
+      color: var(--fg-primary);
+      border: 2px solid var(--border-color);
+      padding: 0.2rem 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .cmd-chip:hover {
+      background: var(--fg-primary);
+      color: var(--fg-inverse);
+    }
+
+    /* ==========================================================================
+       14. SCROLL REVEAL (WINDOW POP-IN STEPS), CLICK RIPPLE, CRT & FLOPPY TOP
+       ========================================================================== */
+    .reveal-window {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    .reveal-window.is-visible {
+      animation: windowPopIn 220ms steps(4) forwards;
+    }
+
+    @keyframes windowPopIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      50% { opacity: 0.7; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Click Square Pixel Ripple */
+    .pixel-ripple {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--fg-primary);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      animation: rippleStep 260ms steps(4) forwards;
+    }
+
+    @keyframes rippleStep {
+      0% { width: 10px; height: 10px; opacity: 1; }
+      100% { width: 42px; height: 42px; opacity: 0; }
+    }
+
+    /* CRT Scanlines Overlay */
+    #crt-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      display: none;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.22) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    html.crt-active #crt-overlay {
+      display: block;
+      animation: crtFlicker 160ms steps(2) infinite;
+    }
+
+    @keyframes crtFlicker {
+      0% { opacity: 0.85; }
+      50% { opacity: 0.96; }
+      100% { opacity: 0.88; }
+    }
+
+    /* Floating Floppy Disk Back-to-Top Button */
+    #floppy-top-btn {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 900;
+      background: var(--bg-secondary);
+      color: var(--fg-primary);
+      border: 3px solid var(--border-color);
+      box-shadow: 4px 4px 0 var(--shadow-color);
+      padding: 0.45rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms steps(2), transform 120ms steps(2);
+    }
+
+    #floppy-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #floppy-top-btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--shadow-color);
+    }
+
+    /* Retro Modal & Toast Notification */
+    #retro-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 5000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #retro-modal-backdrop.open {
+      display: flex;
+    }
+
+    .retro-modal-window {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-primary);
+      border: 3px solid var(--border-color);
+      box-shadow: 10px 10px 0 var(--shadow-color);
+      animation: windowPopIn 180ms steps(3) forwards;
+    }
+
+    #retro-toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 6000;
+      background: var(--bg-primary);
+      color: var(--fg-primary);
+      border: 3px solid var(--border-color);
+      box-shadow: 5px 5px 0 var(--shadow-color);
+      padding: 0.65rem 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #retro-toast.show {
+      display: flex;
+    }
+
+    /* Pixel Confetti for Easter Egg `sudo hire-me` */
+    .pixel-confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--fg-primary);
+      border: 2px solid var(--bg-primary);
+      z-index: 9500;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       15. ACCESSIBILITY: REDUCED MOTION
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-window {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CRT SCANLINE OVERLAY -->
+  <div id="crt-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. CLASSIC MAC OS BOOT SCREEN (Shown once per session)
+       ======================================================================== -->
+  <div id="boot-screen" role="dialog" aria-label="System Boot Screen">
+    <div class="boot-dialog">
+      <!-- Smiling Classic Mac SVG Icon -->
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 0.75rem; display: block;">
+        <rect x="10" y="6" width="44" height="52" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+        <rect x="16" y="12" width="32" height="24" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+        <!-- Happy One-Eyed Face -->
+        <circle cx="32" cy="21" r="4.5" fill="#000000"/>
+        <circle cx="33.5" cy="19.5" r="1.5" fill="#ffffff"/>
+        <path d="M24 28 Q32 34 40 28" stroke="#000000" stroke-width="2.5" fill="none"/>
+        <!-- Floppy Drive Slot & Power LED -->
+        <line x1="34" y1="45" x2="46" y2="45" stroke="#000000" stroke-width="3"/>
+        <rect x="17" y="44" width="4" height="4" fill="#000000"/>
+      </svg>
+      <h2 class="font-heading" style="font-size: 1.45rem; margin-bottom: 0.25rem;">Welcome to Macintosh</h2>
+      <p class="font-mono-retro" id="boot-status-text" style="font-size: 0.82rem; margin: 0;">Booting portfolio...</p>
+      <div class="boot-progress-track" id="boot-progress">
+        <div class="boot-block"></div><div class="boot-block"></div><div class="boot-block"></div><div class="boot-block"></div>
+        <div class="boot-block"></div><div class="boot-block"></div><div class="boot-block"></div><div class="boot-block"></div>
+        <div class="boot-block"></div><div class="boot-block"></div><div class="boot-block"></div><div class="boot-block"></div>
+      </div>
+      <p class="font-mono-retro" style="font-size: 0.72rem; opacity: 0.75; margin: 0;">[Klik di mana saja untuk melewati]</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. TOP STICKY CLASSIC MAC MENU BAR
+       ======================================================================== -->
+  <header class="mac-navbar">
+    <div class="container nav-inner">
+      <!-- Brand / Apple-style Retro Computer Icon -->
+      <a href="#hero" class="nav-brand" aria-label="Home">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="24" height="24" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+          <rect x="6" y="6" width="16" height="11" fill="#000000"/>
+          <circle cx="14" cy="11" r="2.5" fill="#ffffff"/>
+          <path d="M10 14.5 Q14 16.5 18 14.5" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+          <line x1="15" y1="21" x2="21" y2="21" stroke="#000000" stroke-width="2"/>
+        </svg>
+        <span class="font-mono-retro">MFS.OS</span>
+      </a>
+
+      <!-- Desktop Menu Links -->
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links" id="desktop-nav-links">
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+          <li><a href="#blog" class="nav-link" data-section="blog">Blog</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- System Utility Controls (Sound, CRT, Dark Mode, Mobile Menu) -->
+      <div class="nav-controls">
+        <button type="button" class="nav-toggle-btn" id="toggle-sfx" aria-pressed="false" title="Toggle Retro Tick Sound">SFX:OFF</button>
+        <button type="button" class="nav-toggle-btn" id="toggle-crt" aria-pressed="false" title="Toggle CRT Scanlines">CRT</button>
+        <button type="button" class="nav-toggle-btn" id="toggle-dark" aria-pressed="false" title="Invert Monochrome Mode">INVERT</button>
+        <button type="button" class="nav-toggle-btn mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">MENU</button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul>
+        <li><a href="#projects" class="nav-link mobile-nav-item" data-section="projects">Projects</a></li>
+        <li><a href="#skills" class="nav-link mobile-nav-item" data-section="skills">Skills</a></li>
+        <li><a href="#certifications" class="nav-link mobile-nav-item" data-section="certifications">Certifications</a></li>
+        <li><a href="#blog" class="nav-link mobile-nav-item" data-section="blog">Blog</a></li>
+        <li><a href="#contact" class="nav-link mobile-nav-item" data-section="contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         3. HERO SECTION & QUICK LINKS
+         ====================================================================== -->
+    <section id="hero" class="section-plain">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column: Intro, Typewriter Heading, Rotating Subtitle & CTAs -->
+          <div>
+            <div class="hero-role-box">
+              <span>TEKNIK INFORMATIKA • SYSTEM READY</span>
+            </div>
+
+            <h1 class="hero-title" aria-label="Hello. I'm MOCHAMAD FAHRI SETIAWAN.">
+              <span id="hero-typewriter">Hello. I'm MOCHAMAD FAHRI SETIAWAN.</span><span class="type-cursor" aria-hidden="true"></span>
+            </h1>
+
+            <!-- Static Full Role Summary + Dynamic Typewriter Cycling Role -->
+            <p style="font-size: 1.05rem; font-weight: 600; margin: 0 0 0.65rem;">
+              Network Security • SysAdmin • Network Engineer • Full Stack Developer
+            </p>
+            <p class="font-mono-retro" style="font-size: 0.88rem; margin: 0 0 1.65rem;">
+              &gt; Focus: <strong id="rotating-role">Network Security</strong><span class="type-cursor" style="width: 8px; height: 14px;"></span>
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+              <a href="#projects" class="mac-btn">
+                <span>View Projects</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#contact" class="mac-btn mac-btn-white">
+                <span>Contact Me</span>
+                <span aria-hidden="true">✉</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: One-Eyed Retro Computer Mascot with Pen & Padlock/Shield Screen -->
+          <div class="mascot-wrapper">
+            <svg class="mascot-svg" id="mac-mascot" viewBox="0 0 360 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi maskot komputer retro bermata satu dengan pena dan perisai keamanan">
+              <!-- Floating Dots Above Fountain Pen Nib -->
+              <circle class="mascot-dot-1" cx="46" cy="36" r="6" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
+              <circle class="mascot-dot-2" cx="84" cy="24" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+              <circle class="mascot-dot-3" cx="98" cy="54" r="5.5" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
+
+              <!-- Fountain Pen Nib Held on the Left (Inspired by Webflow Mac Mascot) -->
+              <g id="mascot-pen">
+                <path d="M68 58 L95 112 L84 156 L52 156 L41 112 Z" fill="#ffffff" stroke="#000000" stroke-width="4" stroke-linejoin="miter"/>
+                <line x1="68" y1="58" x2="68" y2="112" stroke="#000000" stroke-width="3.5"/>
+                <circle cx="68" cy="115" r="6" fill="#000000"/>
+                <!-- Pen Barrel -->
+                <rect x="52" y="156" width="32" height="92" fill="#000000" stroke="#000000" stroke-width="4"/>
+                <rect x="49" y="248" width="38" height="24" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+                <circle cx="68" cy="260" r="6" fill="#000000"/>
+              </g>
+
+              <!-- Retro CRT Monitor Body (Back Depth + Main Chassis) -->
+              <rect x="132" y="56" width="194" height="174" rx="18" fill="#000000" stroke="#000000" stroke-width="4"/>
+              <!-- Side Ear / CRT Neck -->
+              <path d="M326 95 H342 V185 H326 Z" fill="#000000" stroke="#000000" stroke-width="4"/>
+              <!-- Main White Front Bezel -->
+              <rect x="114" y="56" width="194" height="174" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+
+              <!-- Dark Screen Inner Frame -->
+              <rect x="132" y="74" width="158" height="136" fill="#000000" stroke="#000000" stroke-width="4"/>
+
+              <!-- Security Shield Outline Inside Screen -->
+              <path d="M211 84 L268 100 V142 C268 174 242 194 211 202 C180 194 154 174 154 142 V100 Z" fill="#000000" stroke="#ffffff" stroke-width="3"/>
+
+              <!-- Big Expressive Cyclops Eye (Tracks Cursor!) -->
+              <g id="mascot-eye-group">
+                <circle cx="211" cy="130" r="24" fill="#ffffff"/>
+                <!-- Eye Pupil (Moved dynamically via JS) -->
+                <g id="mascot-pupil">
+                  <circle cx="211" cy="130" r="11" fill="#000000"/>
+                  <circle cx="215" cy="126" r="3.5" fill="#ffffff"/>
+                </g>
+                <!-- Eyelid for Blinking -->
+                <rect id="mascot-eyelid" x="185" y="104" width="52" height="0" fill="#000000"/>
+              </g>
+
+              <!-- Padlock Emblem Below Eye on Screen -->
+              <g transform="translate(199, 162)">
+                <path d="M5 10 V6 A7 7 0 0 1 19 6 V10" stroke="#ffffff" stroke-width="3" fill="none"/>
+                <rect x="2" y="10" width="20" height="15" fill="#ffffff"/>
+                <circle cx="12" cy="16" r="2.2" fill="#000000"/>
+                <line x1="12" y1="17" x2="12" y2="21" stroke="#000000" stroke-width="2"/>
+              </g>
+
+              <!-- Cartoon Hand Gripping the Pen -->
+              <g id="mascot-hand">
+                <rect x="82" y="162" width="38" height="16" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
+                <rect x="80" y="178" width="40" height="16" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
+                <rect x="82" y="194" width="38" height="16" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
+                <rect x="86" y="210" width="34" height="15" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>
+              </g>
+
+              <!-- Monitor Base & Keyboard -->
+              <rect x="148" y="230" width="128" height="16" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+              <polygon points="116,258 274,258 286,272 104,272" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+              <!-- Mouse & Cord -->
+              <path d="M326 175 C355 185, 355 245, 316 256" stroke="#000000" stroke-width="3.5" fill="none"/>
+              <rect x="292" y="254" width="32" height="18" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+              <line x1="308" y1="254" x2="308" y2="263" stroke="#000000" stroke-width="3"/>
+              <!-- Ground Line -->
+              <line x1="36" y1="272" x2="342" y2="272" stroke="#000000" stroke-width="4"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Quick Links Bar (4 Adjacent Grey Boxes with Top-Right Arrows) -->
+        <div class="quick-links-wrap">
+          <p class="font-heading" style="font-size: 1.15rem; margin-bottom: 0.6rem;">Quick links</p>
+          <div class="quick-links-grid">
+            <a href="#skills" class="quick-link-item">
+              <span>Skills</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#projects" class="quick-link-item">
+              <span>Projects</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#blog" class="quick-link-item">
+              <span>Blog</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#contact" class="quick-link-item">
+              <span>Contact</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SKILLS SECTION (4 RETRO WINDOW CARDS + BLOCK METERS)
+         ====================================================================== -->
+    <section id="skills" class="section-dither section-pad">
+      <div class="container">
+        <div style="margin-bottom: 2.25rem;">
+          <h2 class="font-heading" style="font-size: clamp(2rem, 4vw, 2.85rem);">Skills</h2>
+          <p style="margin: 0.35rem 0 0; font-weight: 500;">Kompetensi teknis inti di bidang keamanan jaringan, administrasi sistem, infrastruktur, dan pengembangan web.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- CARD 1: network-security.html -->
+          <article class="mac-window reveal-window" data-window-title="network-security.html">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Window" aria-label="Minimize network-security.html"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Window" aria-label="Maximize network-security.html"></button>
+              </div>
+              <span class="mac-title-text">network-security.html</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+            <div class="mac-window-body">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <!-- Shield + Padlock SVG Icon -->
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="34" height="34" fill="#c8c8c8" stroke="#000000" stroke-width="2.5"/>
+                  <path d="M19 7 L29 11 V19 C29 25 24.5 29.5 19 31.5 C13.5 29.5 9 25 9 19 V11 Z" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                  <rect x="15" y="18" width="8" height="7" fill="#000000"/>
+                  <path d="M16.5 18 V15.5 A2.5 2.5 0 0 1 21.5 15.5 V18" stroke="#000000" stroke-width="2" fill="none"/>
+                </svg>
+                <h3 class="font-heading" style="font-size: 1.45rem;">Network Security</h3>
+              </div>
+
+              <p style="margin: 0; font-size: 0.92rem;">
+                Implementasi firewall berlapis, deteksi & pencegahan intrusi (IDS/IPS), terowongan VPN terenkripsi, analisis paket jaringan, serta hardening server.
+              </p>
+
+              <!-- 10-Block Skill Bar -->
+              <div class="skill-meter-wrap" data-skill-level="9">
+                <div class="skill-meter-header">
+                  <span>PROFICIENCY</span>
+                  <span>90% [9/10]</span>
+                </div>
+                <div class="skill-blocks" aria-label="Skill level 9 dari 10"></div>
+              </div>
+
+              <div class="badge-list">
+                <span class="tech-badge" data-level="Level: Advanced">pfSense</span>
+                <span class="tech-badge" data-level="Level: Advanced">iptables</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">Snort</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">Suricata</span>
+                <span class="tech-badge" data-level="Level: Advanced">WireGuard</span>
+                <span class="tech-badge" data-level="Level: Advanced">OpenVPN</span>
+                <span class="tech-badge" data-level="Level: Intermediate">Nmap</span>
+                <span class="tech-badge" data-level="Level: Advanced">Wireshark</span>
+                <span class="tech-badge" data-level="Level: Intermediate">Burp Suite</span>
+                <span class="tech-badge" data-level="Level: Advanced">Hardening</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: sysadmin.html -->
+          <article class="mac-window reveal-window" data-window-title="sysadmin.html">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Window" aria-label="Minimize sysadmin.html"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Window" aria-label="Maximize sysadmin.html"></button>
+              </div>
+              <span class="mac-title-text">sysadmin.html</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+            <div class="mac-window-body">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <!-- Server Rack SVG Icon -->
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="34" height="34" fill="#c8c8c8" stroke="#000000" stroke-width="2.5"/>
+                  <rect x="8" y="8" width="22" height="9" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                  <rect x="8" y="21" width="22" height="9" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                  <circle cx="12" cy="12.5" r="1.5" fill="#000000"/>
+                  <circle cx="12" cy="25.5" r="1.5" fill="#000000"/>
+                  <line x1="18" y1="12.5" x2="26" y2="12.5" stroke="#000000" stroke-width="2"/>
+                  <line x1="18" y1="25.5" x2="26" y2="25.5" stroke="#000000" stroke-width="2"/>
+                </svg>
+                <h3 class="font-heading" style="font-size: 1.45rem;">System Administrator</h3>
+              </div>
+
+              <p style="margin: 0; font-size: 0.92rem;">
+                Pengelolaan server Linux & Windows Server, orkestrasi kontainer Docker, otomasi skrip Bash, web server reverse proxy, monitoring real-time, dan strategi backup.
+              </p>
+
+              <!-- 10-Block Skill Bar -->
+              <div class="skill-meter-wrap" data-skill-level="9">
+                <div class="skill-meter-header">
+                  <span>PROFICIENCY</span>
+                  <span>90% [9/10]</span>
+                </div>
+                <div class="skill-blocks" aria-label="Skill level 9 dari 10"></div>
+              </div>
+
+              <div class="badge-list">
+                <span class="tech-badge" data-level="Level: Advanced">Debian / Ubuntu</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">Windows Server</span>
+                <span class="tech-badge" data-level="Level: Advanced">Bash Scripting</span>
+                <span class="tech-badge" data-level="Level: Advanced">Docker</span>
+                <span class="tech-badge" data-level="Level: Advanced">Nginx</span>
+                <span class="tech-badge" data-level="Level: Advanced">Apache</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">Zabbix</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">Grafana</span>
+                <span class="tech-badge" data-level="Level: Advanced">Backup</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: network-engineer.html -->
+          <article class="mac-window reveal-window" data-window-title="network-engineer.html">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Window" aria-label="Minimize network-engineer.html"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Window" aria-label="Maximize network-engineer.html"></button>
+              </div>
+              <span class="mac-title-text">network-engineer.html</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+            <div class="mac-window-body">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <!-- Network Nodes SVG Icon -->
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="34" height="34" fill="#c8c8c8" stroke="#000000" stroke-width="2.5"/>
+                  <line x1="19" y1="14" x2="11" y2="25" stroke="#000000" stroke-width="2.5"/>
+                  <line x1="19" y1="14" x2="27" y2="25" stroke="#000000" stroke-width="2.5"/>
+                  <line x1="11" y1="25" x2="27" y2="25" stroke="#000000" stroke-width="2.5"/>
+                  <rect x="15" y="8" width="8" height="8" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                  <rect x="7" y="22" width="8" height="8" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                  <rect x="23" y="22" width="8" height="8" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                </svg>
+                <h3 class="font-heading" style="font-size: 1.45rem;">Network Engineer</h3>
+              </div>
+
+              <p style="margin: 0; font-size: 0.92rem;">
+                Perancangan topologi routing & switching Cisco/MikroTik, segmentasi VLAN, routing dinamis OSPF & BGP, perencanaan subnetting, layanan DNS/DHCP, dan load balancing.
+              </p>
+
+              <!-- 10-Block Skill Bar -->
+              <div class="skill-meter-wrap" data-skill-level="9">
+                <div class="skill-meter-header">
+                  <span>PROFICIENCY</span>
+                  <span>90% [9/10]</span>
+                </div>
+                <div class="skill-blocks" aria-label="Skill level 9 dari 10"></div>
+              </div>
+
+              <div class="badge-list">
+                <span class="tech-badge" data-level="Level: Advanced">Cisco</span>
+                <span class="tech-badge" data-level="Level: Advanced">MikroTik</span>
+                <span class="tech-badge" data-level="Level: Advanced">VLAN</span>
+                <span class="tech-badge" data-level="Level: Advanced">OSPF</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">BGP</span>
+                <span class="tech-badge" data-level="Level: Expert">Subnetting</span>
+                <span class="tech-badge" data-level="Level: Advanced">DNS / DHCP</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">Load Balancing</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: fullstack-dev.html -->
+          <article class="mac-window reveal-window" data-window-title="fullstack-dev.html">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Window" aria-label="Minimize fullstack-dev.html"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Window" aria-label="Maximize fullstack-dev.html"></button>
+              </div>
+              <span class="mac-title-text">fullstack-dev.html</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+            <div class="mac-window-body">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <!-- Code Terminal SVG Icon -->
+                <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="34" height="34" fill="#c8c8c8" stroke="#000000" stroke-width="2.5"/>
+                  <rect x="7" y="8" width="24" height="22" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                  <path d="M14 15 L10 19 L14 23" stroke="#000000" stroke-width="2.5" fill="none"/>
+                  <path d="M24 15 L28 19 L24 23" stroke="#000000" stroke-width="2.5" fill="none"/>
+                  <line x1="20" y1="14" x2="18" y2="24" stroke="#000000" stroke-width="2"/>
+                </svg>
+                <h3 class="font-heading" style="font-size: 1.45rem;">Full Stack Developer</h3>
+              </div>
+
+              <p style="margin: 0; font-size: 0.92rem;">
+                Pengembangan aplikasi web end-to-end dengan arsitektur MVC Laravel, manajemen basis data relasional, perancangan REST API aman, dan antarmuka responsif Tailwind.
+              </p>
+
+              <!-- 10-Block Skill Bar -->
+              <div class="skill-meter-wrap" data-skill-level="8">
+                <div class="skill-meter-header">
+                  <span>PROFICIENCY</span>
+                  <span>80% [8/10]</span>
+                </div>
+                <div class="skill-blocks" aria-label="Skill level 8 dari 10"></div>
+              </div>
+
+              <div class="badge-list">
+                <span class="tech-badge" data-level="Level: Advanced">Laravel</span>
+                <span class="tech-badge" data-level="Level: Advanced">PHP</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">JavaScript</span>
+                <span class="tech-badge" data-level="Level: Advanced">MySQL</span>
+                <span class="tech-badge" data-level="Level: Intermediate+">PostgreSQL</span>
+                <span class="tech-badge" data-level="Level: Advanced">REST API</span>
+                <span class="tech-badge" data-level="Level: Advanced">Tailwind</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. PROJECTS SECTION (3-COLUMN RETRO WINDOW CARDS)
+         ====================================================================== -->
+    <section id="projects" class="section-plain section-pad">
+      <div class="container">
+        <div style="margin-bottom: 2.25rem;">
+          <h2 class="font-heading" style="font-size: clamp(2rem, 4vw, 2.85rem);">Projects</h2>
+          <p style="margin: 0.35rem 0 0; font-weight: 500;">Implementasi nyata lab jaringan, sistem informasi berbasis web, dan manajemen server.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1: Homelab Network Topology -->
+          <article class="mac-window reveal-window" data-window-title="2026-01-15-homelab.html">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Window" aria-label="Minimize Homelab Project"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Window" aria-label="Maximize Homelab Project"></button>
+              </div>
+              <span class="mac-title-text">2026-01-15-homelab.html</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+
+            <!-- Monochrome Inline SVG Thumbnail -->
+            <div class="project-thumb">
+              <svg width="100%" height="100%" viewBox="0 0 320 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="155" fill="#e5e5e5"/>
+                <!-- Topology Diagram -->
+                <rect x="125" y="16" width="70" height="28" fill="#000000"/>
+                <text x="160" y="34" fill="#ffffff" font-family="Space Mono, monospace" font-size="10" text-anchor="middle" font-weight="bold">pfSense FW</text>
+                <line x1="160" y1="44" x2="160" y2="68" stroke="#000000" stroke-width="3"/>
+                <rect x="115" y="68" width="90" height="28" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+                <text x="160" y="86" fill="#000000" font-family="Space Mono, monospace" font-size="10" text-anchor="middle" font-weight="bold">MikroTik Core</text>
+                <line x1="160" y1="96" x2="70" y2="118" stroke="#000000" stroke-width="2.5"/>
+                <line x1="160" y1="96" x2="160" y2="118" stroke="#000000" stroke-width="2.5"/>
+                <line x1="160" y1="96" x2="250" y2="118" stroke="#000000" stroke-width="2.5"/>
+                <rect x="30" y="118" width="80" height="24" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                <text x="70" y="134" fill="#000000" font-family="Space Mono, monospace" font-size="9" text-anchor="middle">VLAN 10 DMZ</text>
+                <rect x="120" y="118" width="80" height="24" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                <text x="160" y="134" fill="#000000" font-family="Space Mono, monospace" font-size="9" text-anchor="middle">Suricata IDS</text>
+                <rect x="210" y="118" width="80" height="24" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+                <text x="250" y="134" fill="#000000" font-family="Space Mono, monospace" font-size="9" text-anchor="middle">Grafana Mon</text>
+              </svg>
+            </div>
+
+            <div class="mac-window-body">
+              <h3 class="font-heading" style="font-size: 1.4rem; margin-bottom: 0.55rem;">Homelab Network Topology</h3>
+              <p style="margin: 0 0 1.25rem; font-size: 0.9rem; flex: 1;">
+                Arsitektur jaringan enterprise virtual dengan segmentasi multi-VLAN, firewall pfSense, IDS Suricata, akses remote WireGuard VPN, dan dashboard monitoring Grafana.
+              </p>
+              <div>
+                <button type="button" class="mac-btn open-detail-btn" data-detail-id="proj-homelab">
+                  <span>View project</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: Sistem Manajemen Sertifikat Laravel -->
+          <article class="mac-window reveal-window" data-window-title="2026-02-20-cert-system.html">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Window" aria-label="Minimize Certificate System Project"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Window" aria-label="Maximize Certificate System Project"></button>
+              </div>
+              <span class="mac-title-text">2026-02-20-cert-system.html</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+
+            <!-- Monochrome Inline SVG Thumbnail -->
+            <div class="project-thumb">
+              <svg width="100%" height="100%" viewBox="0 0 320 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="155" fill="#dcdcdc"/>
+                <!-- Certificate Document Mockup -->
+                <rect x="65" y="18" width="190" height="120" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+                <rect x="73" y="26" width="174" height="104" fill="none" stroke="#000000" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <text x="160" y="50" fill="#000000" font-family="Baloo 2, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">CERTIFICATE VERIFIED</text>
+                <line x1="100" y1="62" x2="220" y2="62" stroke="#000000" stroke-width="2"/>
+                <line x1="115" y1="74" x2="205" y2="74" stroke="#000000" stroke-width="2"/>
+                <!-- QR Code Pixel Box -->
+                <rect x="92" y="88" width="30" height="30" fill="#000000"/>
+                <rect x="96" y="92" width="8" height="8" fill="#ffffff"/>
+                <rect x="110" y="92" width="8" height="8" fill="#ffffff"/>
+                <rect x="96" y="106" width="8" height="8" fill="#ffffff"/>
+                <!-- Seal Badge -->
+                <circle cx="212" cy="103" r="14" fill="#c8c8c8" stroke="#000000" stroke-width="2.5"/>
+                <path d="M206 103 L210 107 L218 99" stroke="#000000" stroke-width="2.5" fill="none"/>
+              </svg>
+            </div>
+
+            <div class="mac-window-body">
+              <h3 class="font-heading" style="font-size: 1.4rem; margin-bottom: 0.55rem;">Sistem Manajemen Sertifikat Laravel</h3>
+              <p style="margin: 0 0 1.25rem; font-size: 0.9rem; flex: 1;">
+                Platform web full-stack berbasis Laravel & MySQL untuk penerbitan sertifikat digital massal, tanda tangan hash unik, dan validasi keaslian via pemindaian QR Code.
+              </p>
+              <div>
+                <button type="button" class="mac-btn open-detail-btn" data-detail-id="proj-laravel">
+                  <span>View project</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Server SA-MP Lokal -->
+          <article class="mac-window reveal-window" data-window-title="2026-03-10-samp-server.html">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Window" aria-label="Minimize SA-MP Server Project"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Window" aria-label="Maximize SA-MP Server Project"></button>
+              </div>
+              <span class="mac-title-text">2026-03-10-samp-server.html</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+
+            <!-- Monochrome Inline SVG Thumbnail -->
+            <div class="project-thumb">
+              <svg width="100%" height="100%" viewBox="0 0 320 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="155" fill="#d4d4d4"/>
+                <!-- Linux Terminal + Game Server Status -->
+                <rect x="44" y="18" width="232" height="118" fill="#000000" stroke="#000000" stroke-width="3"/>
+                <rect x="44" y="18" width="232" height="20" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+                <text x="160" y="32" fill="#000000" font-family="Space Mono, monospace" font-size="10" text-anchor="middle" font-weight="bold">debian@samp-node:~</text>
+                <text x="56" y="56" fill="#ffffff" font-family="Space Mono, monospace" font-size="10">$ ./samp03svr &amp;</text>
+                <text x="56" y="74" fill="#ffffff" font-family="Space Mono, monospace" font-size="10">[OK] Port 7777/UDP Bound</text>
+                <text x="56" y="92" fill="#ffffff" font-family="Space Mono, monospace" font-size="10">[OK] iptables Anti-Flood ON</text>
+                <text x="56" y="110" fill="#ffffff" font-family="Space Mono, monospace" font-size="10">[OK] MySQL Pool &amp; Cron Backup</text>
+              </svg>
+            </div>
+
+            <div class="mac-window-body">
+              <h3 class="font-heading" style="font-size: 1.4rem; margin-bottom: 0.55rem;">Server SA-MP Lokal</h3>
+              <p style="margin: 0 0 1.25rem; font-size: 0.9rem; flex: 1;">
+                Deployment & optimasi server San Andreas Multiplayer di Linux Debian dengan mitigasi packet flood iptables, integrasi database MySQL, dan skrip auto-backup terjadwal.
+              </p>
+              <div>
+                <button type="button" class="mac-btn open-detail-btn" data-detail-id="proj-samp">
+                  <span>View project</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CERTIFICATIONS & TIMELINE (RETRO FILE EXPLORER / FINDER)
+         ====================================================================== -->
+    <section id="certifications" class="section-dither section-pad">
+      <div class="container">
+        <div style="margin-bottom: 2rem;">
+          <h2 class="font-heading" style="font-size: clamp(2rem, 4vw, 2.85rem);">Certifications &amp; Timeline</h2>
+          <p style="margin: 0.35rem 0 0; font-weight: 500;">Arsip sertifikasi kompetensi, latar belakang Teknik Informatika, dan rekam jejak laboratorium.</p>
+        </div>
+
+        <!-- Classic Mac Finder Window -->
+        <div class="mac-window reveal-window" data-window-title="Macintosh HD : Certifications &amp; Timeline">
+          <div class="mac-titlebar">
+            <div class="mac-dots">
+              <button type="button" class="mac-dot" data-action="minimize" title="Minimize Finder" aria-label="Minimize Finder"></button>
+              <button type="button" class="mac-dot" data-action="maximize" title="Maximize Finder" aria-label="Maximize Finder"></button>
+            </div>
+            <span class="mac-title-text">Macintosh HD : Certifications &amp; Timeline</span>
+            <span class="mac-title-spacer"></span>
+          </div>
+
+          <div class="finder-toolbar">
+            <span id="finder-count">6 items • 256 MB available</span>
+            <div class="finder-tabs" role="tablist" aria-label="Filter Arsip">
+              <button type="button" class="finder-tab active" data-filter="all">All Files</button>
+              <button type="button" class="finder-tab" data-filter="cert">Certifications</button>
+              <button type="button" class="finder-tab" data-filter="timeline">Academic &amp; Lab</button>
+            </div>
+          </div>
+
+          <div id="finder-list">
+            <!-- Row 1 -->
+            <div class="finder-row interactive open-detail-btn" data-category="cert" data-detail-id="cert-mtcna" role="button" tabindex="0">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 3 H16 L21 8 V23 H5 Z"/>
+                <polyline points="16,3 16,8 21,8"/>
+                <circle cx="13" cy="15" r="3"/>
+              </svg>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">MTCNA_MikroTik_Certified_Network_Associate.cert</div>
+                <div style="font-size: 0.82rem; opacity: 0.85;">MikroTik — Routing, Firewall, Bandwidth Management &amp; Wireless</div>
+              </div>
+              <span class="font-mono-retro" style="font-size: 0.78rem; font-weight: 700;">2025</span>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="finder-row interactive open-detail-btn" data-category="cert" data-detail-id="cert-ccna" role="button" tabindex="0">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 3 H16 L21 8 V23 H5 Z"/>
+                <polyline points="16,3 16,8 21,8"/>
+                <circle cx="13" cy="15" r="3"/>
+              </svg>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">CCNA_Enterprise_Networking_Security.cert</div>
+                <div style="font-size: 0.82rem; opacity: 0.85;">Cisco Networking Academy — Switching, VLAN, OSPF &amp; Network Defense</div>
+              </div>
+              <span class="font-mono-retro" style="font-size: 0.78rem; font-weight: 700;">2025</span>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="finder-row interactive open-detail-btn" data-category="cert" data-detail-id="cert-netsec" role="button" tabindex="0">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 3 H16 L21 8 V23 H5 Z"/>
+                <polyline points="16,3 16,8 21,8"/>
+                <circle cx="13" cy="15" r="3"/>
+              </svg>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">Junior_Network_Security_Analyst.cert</div>
+                <div style="font-size: 0.82rem; opacity: 0.85;">Packet Inspection (Wireshark), Nmap Auditing &amp; Linux Hardening</div>
+              </div>
+              <span class="font-mono-retro" style="font-size: 0.78rem; font-weight: 700;">2024</span>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="finder-row interactive open-detail-btn" data-category="cert" data-detail-id="cert-linux" role="button" tabindex="0">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 3 H16 L21 8 V23 H5 Z"/>
+                <polyline points="16,3 16,8 21,8"/>
+                <circle cx="13" cy="15" r="3"/>
+              </svg>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">Linux_System_Administration_Docker.cert</div>
+                <div style="font-size: 0.82rem; opacity: 0.85;">Debian/Ubuntu Server Management, Bash Automation &amp; Containerization</div>
+              </div>
+              <span class="font-mono-retro" style="font-size: 0.78rem; font-weight: 700;">2024</span>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="finder-row interactive open-detail-btn" data-category="timeline" data-detail-id="time-ti" role="button" tabindex="0">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7 H10 L12 9 H23 V21 H3 Z"/>
+              </svg>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">S1_Teknik_Informatika.folder</div>
+                <div style="font-size: 0.82rem; opacity: 0.85;">Mahasiswa Teknik Informatika — Spesialisasi Jaringan Komputer &amp; Keamanan Siber</div>
+              </div>
+              <span class="font-mono-retro" style="font-size: 0.78rem; font-weight: 700;">2023–Now</span>
+            </div>
+
+            <!-- Row 6 -->
+            <div class="finder-row interactive open-detail-btn" data-category="timeline" data-detail-id="time-lab" role="button" tabindex="0">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7 H10 L12 9 H23 V21 H3 Z"/>
+              </svg>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">Asisten_Lab_Jaringan_SysAdmin.folder</div>
+                <div style="font-size: 0.82rem; opacity: 0.85;">Mendampingi praktikum Routing/Switching, Konfigurasi Server Linux &amp; Keamanan Jaringan</div>
+              </div>
+              <span class="font-mono-retro" style="font-size: 0.78rem; font-weight: 700;">2024–Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. BLOG / WRITEUPS (STACKED OVERLAPPING DRAGGABLE .PDF WINDOWS)
+         ====================================================================== -->
+    <section id="blog" class="section-plain section-pad">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem;">
+          <div>
+            <h2 class="font-heading" style="font-size: clamp(2rem, 4vw, 2.85rem);">From the blog</h2>
+            <p style="margin: 0.35rem 0 0; font-weight: 500;">
+              Catatan teknis CTF, lab jaringan, dan tutorial hardening. <em>(Geser/drag title bar jendela di desktop atau klik untuk membawa ke depan!)</em>
+            </p>
+          </div>
+          <button type="button" class="mac-btn mac-btn-white" id="reset-blog-windows">
+            <span>Reset Window Positions</span>
+          </button>
+        </div>
+
+        <div class="blog-stage" id="blog-stage">
+          <!-- Blog Window 1 -->
+          <article class="mac-window blog-card-draggable reveal-window" data-slot="0" data-window-title="2026-04-07-pfsense-suricata.pdf">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize PDF" aria-label="Minimize PDF 1"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize PDF" aria-label="Maximize PDF 1"></button>
+              </div>
+              <span class="mac-title-text">2026-04-07-pfsense-suricata.pdf</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+            <div class="mac-window-body">
+              <span class="font-mono-retro" style="font-size: 0.74rem; font-weight: 700; margin-bottom: 0.3rem;">[LAB WRITEUP • NETWORK SECURITY]</span>
+              <h3 class="font-heading" style="font-size: 1.3rem; margin-bottom: 0.5rem;">Membangun IDS/IPS Suricata di pfSense untuk Deteksi Port Scanning</h3>
+              <p style="margin: 0 0 1rem; font-size: 0.88rem;">
+                Panduan konfigurasi aturan Emerging Threats pada Suricata serta pengujian deteksi serangan Nmap SYN scan secara real-time di lingkungan lab.
+              </p>
+              <div>
+                <button type="button" class="mac-btn open-detail-btn" data-detail-id="blog-pfsense">Read PDF</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog Window 2 -->
+          <article class="mac-window blog-card-draggable reveal-window" data-slot="1" data-window-title="2026-04-04-ctf-packet-forensic.pdf">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize PDF" aria-label="Minimize PDF 2"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize PDF" aria-label="Maximize PDF 2"></button>
+              </div>
+              <span class="mac-title-text">2026-04-04-ctf-packet-forensic.pdf</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+            <div class="mac-window-body">
+              <span class="font-mono-retro" style="font-size: 0.74rem; font-weight: 700; margin-bottom: 0.3rem;">[CTF WRITEUP • FORENSICS]</span>
+              <h3 class="font-heading" style="font-size: 1.3rem; margin-bottom: 0.5rem;">Analisis File PCAP &amp; Ekstraksi Credential HTTP/DNS Tunneling</h3>
+              <p style="margin: 0 0 1rem; font-size: 0.88rem;">
+                Langkah-langkah investigasi lalu lintas mencurigakan menggunakan Wireshark display filter dan tshark untuk menemukan flag tersembunyi.
+              </p>
+              <div>
+                <button type="button" class="mac-btn open-detail-btn" data-detail-id="blog-ctf">Read PDF</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog Window 3 -->
+          <article class="mac-window blog-card-draggable reveal-window" data-slot="2" data-window-title="2026-03-28-mikrotik-ospf-failover.pdf">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize PDF" aria-label="Minimize PDF 3"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize PDF" aria-label="Maximize PDF 3"></button>
+              </div>
+              <span class="mac-title-text">2026-03-28-mikrotik-ospf-failover.pdf</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+            <div class="mac-window-body">
+              <span class="font-mono-retro" style="font-size: 0.74rem; font-weight: 700; margin-bottom: 0.3rem;">[NETWORK LAB • ROUTING]</span>
+              <h3 class="font-heading" style="font-size: 1.3rem; margin-bottom: 0.5rem;">Konfigurasi Dynamic Routing OSPF &amp; Auto-Failover Dual ISP MikroTik</h3>
+              <p style="margin: 0 0 1rem; font-size: 0.88rem;">
+                Studi kasus perancangan jaringan redundan antar router MikroTik dengan konvergensi cepat menggunakan OSPF area backbone dan netwatch.
+              </p>
+              <div>
+                <button type="button" class="mac-btn open-detail-btn" data-detail-id="blog-ospf">Read PDF</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog Window 4 -->
+          <article class="mac-window blog-card-draggable reveal-window" data-slot="3" data-window-title="2026-03-19-debian-ssh-hardening.pdf">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize PDF" aria-label="Minimize PDF 4"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize PDF" aria-label="Maximize PDF 4"></button>
+              </div>
+              <span class="mac-title-text">2026-03-19-debian-ssh-hardening.pdf</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+            <div class="mac-window-body">
+              <span class="font-mono-retro" style="font-size: 0.74rem; font-weight: 700; margin-bottom: 0.3rem;">[SYSADMIN • TUTORIAL]</span>
+              <h3 class="font-heading" style="font-size: 1.3rem; margin-bottom: 0.5rem;">Checklist Hardening Server Debian: SSH Key, Fail2Ban &amp; UFW</h3>
+              <p style="margin: 0 0 1rem; font-size: 0.88rem;">
+                Langkah esensial mengamankan VPS Linux baru dari serangan brute-force sebelum men-deploy aplikasi produksi berbasis Docker dan Nginx.
+              </p>
+              <div>
+                <button type="button" class="mac-btn open-detail-btn" data-detail-id="blog-hardening">Read PDF</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. CONTACT & RETRO INTERACTIVE TERMINAL SECTION
+         ====================================================================== -->
+    <section id="contact" class="section-dither section-pad">
+      <div class="container">
+        <div style="margin-bottom: 2.25rem;">
+          <h2 class="font-heading" style="font-size: clamp(2rem, 4vw, 2.85rem);">Contact &amp; Terminal</h2>
+          <p style="margin: 0.35rem 0 0; font-weight: 500;">Terhubung langsung atau jalankan perintah di terminal retro untuk menjelajahi profil saya.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Retro Interactive Terminal -->
+          <div class="mac-window reveal-window" data-window-title="Terminal — guest@portfolio:~$">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Terminal" aria-label="Minimize Terminal"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Terminal" aria-label="Maximize Terminal"></button>
+              </div>
+              <span class="mac-title-text">Terminal — guest@portfolio:~$</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+
+            <div class="terminal-screen" id="terminal-screen">
+              <div class="terminal-output" id="terminal-output">
+                <div>MFS-OS v1.0.4 (tty1) — Mochamad Fahri Setiawan</div>
+                <div>Ketik <strong>help</strong> untuk melihat daftar perintah, atau coba <strong>sudo hire-me</strong>.</div>
+              </div>
+              <form class="terminal-input-line" id="terminal-form" autocomplete="off">
+                <label for="terminal-input" style="white-space: nowrap; font-weight: 700;">guest@portfolio:~$</label>
+                <input type="text" id="terminal-input" class="terminal-input" placeholder="ketik perintah..." aria-label="Terminal command input" />
+              </form>
+            </div>
+
+            <!-- Quick Command Buttons -->
+            <div style="padding: 0.65rem 0.85rem; background: var(--bg-secondary); display: flex; flex-wrap: wrap; gap: 0.4rem;">
+              <button type="button" class="cmd-chip" data-cmd="help">help</button>
+              <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="cmd-chip" data-cmd="skills">skills</button>
+              <button type="button" class="cmd-chip" data-cmd="projects">projects</button>
+              <button type="button" class="cmd-chip" data-cmd="contact">contact</button>
+              <button type="button" class="cmd-chip" data-cmd="sudo hire-me">sudo hire-me</button>
+              <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+            </div>
+          </div>
+
+          <!-- Right: Direct Contact Window -->
+          <div class="mac-window reveal-window" data-window-title="contact-info.txt">
+            <div class="mac-titlebar">
+              <div class="mac-dots">
+                <button type="button" class="mac-dot" data-action="minimize" title="Minimize Contact" aria-label="Minimize Contact"></button>
+                <button type="button" class="mac-dot" data-action="maximize" title="Maximize Contact" aria-label="Maximize Contact"></button>
+              </div>
+              <span class="mac-title-text">contact-info.txt</span>
+              <span class="mac-title-spacer"></span>
+            </div>
+
+            <div class="mac-window-body">
+              <h3 class="font-heading" style="font-size: 1.55rem; margin-bottom: 0.45rem;">Let's Connect!</h3>
+              <p style="margin: 0 0 1.2rem; font-size: 0.92rem;">
+                Terbuka untuk peluang magang, kolaborasi proyek keamanan jaringan, administrasi server, maupun pengembangan web full-stack.
+              </p>
+
+              <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;">
+                <button type="button" class="mac-btn" id="copy-email-btn" style="justify-content: space-between; width: 100%;">
+                  <span>✉ fahri.setiawan@example.com</span>
+                  <span class="font-mono-retro" style="font-size: 0.75rem;">[COPY]</span>
+                </button>
+
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="mac-btn mac-btn-white" style="justify-content: space-between; width: 100%;">
+                  <span>⌘ GitHub /mochamadfahri</span>
+                  <span>↗</span>
+                </a>
+
+                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="mac-btn mac-btn-white" style="justify-content: space-between; width: 100%;">
+                  <span>in LinkedIn /mochamad-fahri-setiawan</span>
+                  <span>↗</span>
+                </a>
+              </div>
+
+              <div style="margin-top: auto; padding-top: 0.85rem; border-top: 2px dashed var(--border-color); font-family: 'Space Mono', monospace; font-size: 0.78rem;">
+                <div><strong>NAMA:</strong> MOCHAMAD FAHRI SETIAWAN</div>
+                <div><strong>JURUSAN:</strong> TEKNIK INFORMATIKA</div>
+                <div><strong>STATUS:</strong> ONLINE &amp; READY</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       9. CLASSIC RETRO FOOTER
+       ======================================================================== -->
+  <footer style="background: var(--bg-secondary); padding: 1.75rem 0; border-top: none;">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+      <div class="font-mono-retro" style="font-size: 0.82rem; font-weight: 700;">
+        © 2026 MOCHAMAD FAHRI SETIAWAN • TEKNIK INFORMATIKA
+      </div>
+      <div class="font-mono-retro" style="font-size: 0.78rem;">
+        Classic Mac OS Monochrome Edition • 100% Vanilla HTML/CSS/JS
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       10. FLOATING FLOPPY DISK "BACK TO TOP" BUTTON
+       ======================================================================== -->
+  <button type="button" id="floppy-top-btn" aria-label="Back to top" title="Back to Top">
+    <!-- 3.5" Floppy Disk SVG -->
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 3 H21 L25 7 V25 H3 Z" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+      <rect x="7" y="3" width="11" height="8" fill="#c8c8c8" stroke="#000000" stroke-width="2"/>
+      <rect x="13" y="5" width="3" height="4" fill="#000000"/>
+      <rect x="6" y="14" width="16" height="11" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+      <line x1="9" y1="18" x2="19" y2="18" stroke="#000000" stroke-width="1.5"/>
+      <line x1="9" y1="21" x2="19" y2="21" stroke="#000000" stroke-width="1.5"/>
+    </svg>
+    <span>TOP</span>
+  </button>
+
+  <!-- ========================================================================
+       11. UNIVERSAL RETRO WINDOW MODAL & TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="retro-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-window-title">
+    <div class="retro-modal-window">
+      <div class="mac-titlebar">
+        <div class="mac-dots">
+          <button type="button" class="mac-dot" id="modal-close-dot" title="Close Modal" aria-label="Close Modal" style="background: var(--fg-primary);"></button>
+        </div>
+        <span class="mac-title-text" id="modal-window-title">document.view</span>
+        <button type="button" class="nav-toggle-btn" id="modal-close-btn" style="padding: 0.15rem 0.45rem; min-height: 26px;">[X]</button>
+      </div>
+      <div class="mac-window-body" id="modal-window-content">
+        <!-- Injected dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Monochrome Toast Message Box (Replaces alert()) -->
+  <div id="retro-toast" role="status" aria-live="polite">
+    <span aria-hidden="true">■</span>
+    <span id="retro-toast-text">Notification</span>
+  </div>
+
+  <!-- ========================================================================
+       12. VANILLA JAVASCRIPT INTERACTIONS & RETRO ANIMATION ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         A. RETRO 1-BIT WEB AUDIO SYNTHESIZER (Optional Tick/Beep SFX)
+         ---------------------------------------------------------------------- */
+      let sfxEnabled = false;
+      let audioCtx = null;
+
+      function playRetroTick(freq = 780, duration = 0.03) {
+        if (!sfxEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         B. RETRO TOAST MESSAGE BOX (No alert() used!)
+         ---------------------------------------------------------------------- */
+      let toastTimeout = null;
+      function showToast(msg) {
+        const toast = document.getElementById('retro-toast');
+        const text = document.getElementById('retro-toast-text');
+        text.textContent = msg;
+        toast.classList.add('show');
+        playRetroTick(920, 0.05);
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      /* ----------------------------------------------------------------------
+         C. BOOT SCREEN (Shown once per session via sessionStorage)
+         ---------------------------------------------------------------------- */
+      const bootScreen = document.getElementById('boot-screen');
+      const bootBlocks = document.querySelectorAll('#boot-progress .boot-block');
+      const bootStatus = document.getElementById('boot-status-text');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function finishBoot() {
+        bootScreen.classList.add('boot-hidden');
+        try {
+          sessionStorage.setItem('mfs_mac_booted', '1');
+        } catch (e) {}
+      }
+
+      if (sessionStorage.getItem('mfs_mac_booted') === '1' || prefersReducedMotion) {
+        bootScreen.classList.add('boot-hidden');
+      } else {
+        let step = 0;
+        const bootMessages = [
+          'Booting portfolio...',
+          'Loading Network Security modules...',
+          'Mounting Macintosh HD...',
+          'Starting MFS.OS Desktop...'
+        ];
+        const bootTimer = setInterval(() => {
+          if (step < bootBlocks.length) {
+            bootBlocks[step].classList.add('filled');
+            if (step % 3 === 0) {
+              bootStatus.textContent = bootMessages[Math.floor(step / 3)] || 'Booting portfolio...';
+            }
+            step++;
+          } else {
+            clearInterval(bootTimer);
+            setTimeout(finishBoot, 220);
+          }
+        }, 120);
+
+        bootScreen.addEventListener('click', () => {
+          clearInterval(bootTimer);
+          finishBoot();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         D. HERO TYPEWRITER & CYCLING SUBTITLE ROLES
+         ---------------------------------------------------------------------- */
+      const heroHeadingEl = document.getElementById('hero-typewriter');
+      const fullHeroText = "Hello. I'm MOCHAMAD FAHRI SETIAWAN.";
+
+      if (!prefersReducedMotion && heroHeadingEl) {
+        heroHeadingEl.textContent = '';
+        let charIdx = 0;
+        const headingInterval = setInterval(() => {
+          heroHeadingEl.textContent += fullHeroText.charAt(charIdx);
+          charIdx++;
+          if (charIdx >= fullHeroText.length) {
+            clearInterval(headingInterval);
+          }
+        }, 42);
+      }
+
+      // Rotating Role Subtitle (Type & Delete Loop)
+      const rotatingRoleEl = document.getElementById('rotating-role');
+      const roles = [
+        'Network Security',
+        'SysAdmin',
+        'Network Engineer',
+        'Full Stack Developer'
+      ];
+      let roleIndex = 0;
+      let roleCharIndex = roles[0].length;
+      let isDeletingRole = true;
+
+      if (!prefersReducedMotion && rotatingRoleEl) {
+        setTimeout(() => {
+          setInterval(() => {
+            const currentRole = roles[roleIndex];
+            if (isDeletingRole) {
+              roleCharIndex--;
+              rotatingRoleEl.textContent = currentRole.substring(0, roleCharIndex);
+              if (roleCharIndex <= 0) {
+                isDeletingRole = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+              }
+            } else {
+              roleCharIndex++;
+              rotatingRoleEl.textContent = currentRole.substring(0, roleCharIndex);
+              if (roleCharIndex >= currentRole.length) {
+                isDeletingRole = true;
+              }
+            }
+          }, 95);
+        }, 1800);
+      }
+
+      /* ----------------------------------------------------------------------
+         E. MASCOT EYE TRACKING (Mouse on Desktop, Scroll on Mobile) & BLINKING
+         ---------------------------------------------------------------------- */
+      const mascotSvg = document.getElementById('mac-mascot');
+      const mascotPupil = document.getElementById('mascot-pupil');
+      const mascotEyelid = document.getElementById('mascot-eyelid');
+
+      function moveMascotEye(clientX, clientY) {
+        if (!mascotSvg || !mascotPupil || prefersReducedMotion) return;
+        const rect = mascotSvg.getBoundingClientRect();
+        const eyeCenterX = rect.left + rect.width * (211 / 360);
+        const eyeCenterY = rect.top + rect.height * (130 / 310);
+        const dx = clientX - eyeCenterX;
+        const dy = clientY - eyeCenterY;
+        const angle = Math.atan2(dy, dx);
+        const maxRadius = 7;
+        const dist = Math.min(maxRadius, Math.hypot(dx, dy) / 25);
+        const offsetX = Math.round(Math.cos(angle) * dist);
+        const offsetY = Math.round(Math.sin(angle) * dist);
+        mascotPupil.setAttribute('transform', `translate(${offsetX}, ${offsetY})`);
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        moveMascotEye(e.clientX, e.clientY);
+      }, { passive: true });
+
+      // On mobile / scroll, pupil moves subtly based on scroll position
+      window.addEventListener('scroll', () => {
+        if (window.innerWidth < 900 && mascotPupil && !prefersReducedMotion) {
+          const scrollOffset = Math.round(Math.sin(window.scrollY / 120) * 6);
+          mascotPupil.setAttribute('transform', `translate(${scrollOffset}, 2)`);
+        }
+      }, { passive: true });
+
+      // Random Blink Every 3–5 Seconds
+      function triggerBlink() {
+        if (!mascotEyelid || prefersReducedMotion) return;
+        mascotEyelid.setAttribute('height', '52');
+        setTimeout(() => {
+          mascotEyelid.setAttribute('height', '0');
+        }, 130);
+        const nextBlink = 3000 + Math.random() * 2000;
+        setTimeout(triggerBlink, nextBlink);
+      }
+      setTimeout(triggerBlink, 3200);
+
+      /* ----------------------------------------------------------------------
+         F. NAVBAR CONTROLS (SFX, CRT, DARK MODE INVERT, MOBILE DRAWER)
+         ---------------------------------------------------------------------- */
+      const toggleSfxBtn = document.getElementById('toggle-sfx');
+      const toggleCrtBtn = document.getElementById('toggle-crt');
+      const toggleDarkBtn = document.getElementById('toggle-dark');
+      const mobileMenuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      toggleSfxBtn.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        toggleSfxBtn.setAttribute('aria-pressed', String(sfxEnabled));
+        toggleSfxBtn.textContent = sfxEnabled ? 'SFX:ON' : 'SFX:OFF';
+        if (sfxEnabled) playRetroTick(1040, 0.06);
+        showToast(sfxEnabled ? '1-Bit Sound Effects: ON' : '1-Bit Sound Effects: OFF');
+      });
+
+      toggleCrtBtn.addEventListener('click', () => {
+        const active = document.documentElement.classList.toggle('crt-active');
+        toggleCrtBtn.setAttribute('aria-pressed', String(active));
+        playRetroTick(820, 0.04);
+        showToast(active ? 'CRT Scanline Filter: ENABLED' : 'CRT Scanline Filter: DISABLED');
+      });
+
+      toggleDarkBtn.addEventListener('click', () => {
+        document.documentElement.classList.add('glitch-transition');
+        setTimeout(() => {
+          const isDark = document.documentElement.classList.toggle('dark-mode');
+          toggleDarkBtn.setAttribute('aria-pressed', String(isDark));
+          playRetroTick(640, 0.05);
+        }, 120);
+        setTimeout(() => {
+          document.documentElement.classList.remove('glitch-transition');
+        }, 320);
+      });
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        playRetroTick(760, 0.03);
+      });
+
+      document.querySelectorAll('.mobile-nav-item').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         G. SCROLLSPY, DITHER PARALLAX (0.3x), & FLOPPY BACK-TO-TOP
+         ---------------------------------------------------------------------- */
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const ditherSections = document.querySelectorAll('.section-dither');
+      const floppyTopBtn = document.getElementById('floppy-top-btn');
+
+      function onScrollUpdate() {
+        const scrollPos = window.scrollY + 140;
+
+        // ScrollSpy
+        sections.forEach((sec) => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          const id = sec.getAttribute('id');
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('data-section') === id);
+            });
+          }
+        });
+
+        // Subtle 0.3x Parallax on Halftone/Dither Pattern
+        if (!prefersReducedMotion) {
+          const offset = Math.round(window.scrollY * 0.3);
+          ditherSections.forEach((sec) => {
+            sec.style.backgroundPosition = `${offset}px ${offset}px, ${offset}px ${offset + 2}px, ${offset + 2}px ${offset - 2}px, ${offset - 2}px ${offset}px`;
+          });
+        }
+
+        // Floppy Back-to-Top Visibility
+        if (window.scrollY > 420) {
+          floppyTopBtn.classList.add('visible');
+        } else {
+          floppyTopBtn.classList.remove('visible');
+        }
+      }
+
+      window.addEventListener('scroll', onScrollUpdate, { passive: true });
+      onScrollUpdate();
+
+      floppyTopBtn.addEventListener('click', () => {
+        playRetroTick(980, 0.05);
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      });
+
+      /* ----------------------------------------------------------------------
+         H. SKILL BLOCK METERS INITIALIZATION & INTERSECTION OBSERVER REVEAL
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.skill-meter-wrap').forEach((wrap) => {
+        const container = wrap.querySelector('.skill-blocks');
+        for (let i = 0; i < 10; i++) {
+          const block = document.createElement('div');
+          block.className = 'skill-block';
+          container.appendChild(block);
+        }
+      });
+
+      function animateSkillMeter(wrap) {
+        if (wrap.dataset.animated === 'true') return;
+        wrap.dataset.animated = 'true';
+        const level = parseInt(wrap.dataset.skillLevel || '8', 10);
+        const blocks = wrap.querySelectorAll('.skill-block');
+        if (prefersReducedMotion) {
+          blocks.forEach((b, idx) => {
+            if (idx < level) b.classList.add('active');
+          });
+          return;
+        }
+        let idx = 0;
+        const interval = setInterval(() => {
+          if (idx < level && blocks[idx]) {
+            blocks[idx].classList.add('active');
+            playRetroTick(520 + idx * 45, 0.02);
+            idx++;
+          } else {
+            clearInterval(interval);
+          }
+        }, 75);
+      }
+
+      const revealWindows = document.querySelectorAll('.reveal-window');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('is-visible');
+              const meter = entry.target.querySelector('.skill-meter-wrap');
+              if (meter) animateSkillMeter(meter);
+            }, (index % 4) * 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealWindows.forEach((win) => observer.observe(win));
+
+      /* ----------------------------------------------------------------------
+         I. WINDOW TITLE BAR DOTS (MINIMIZE & MAXIMIZE TO MODAL)
+         ---------------------------------------------------------------------- */
+      const modalBackdrop = document.getElementById('retro-modal-backdrop');
+      const modalTitleEl = document.getElementById('modal-window-title');
+      const modalContentEl = document.getElementById('modal-window-content');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalCloseDot = document.getElementById('modal-close-dot');
+
+      function openRetroModal(title, htmlContent) {
+        modalTitleEl.textContent = title;
+        modalContentEl.innerHTML = htmlContent;
+        modalBackdrop.classList.add('open');
+        playRetroTick(880, 0.04);
+      }
+
+      function closeRetroModal() {
+        modalBackdrop.classList.remove('open');
+        playRetroTick(560, 0.04);
+      }
+
+      modalCloseBtn.addEventListener('click', closeRetroModal);
+      modalCloseDot.addEventListener('click', closeRetroModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeRetroModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+          closeRetroModal();
+        }
+      });
+
+      document.querySelectorAll('.mac-window').forEach((win) => {
+        const minBtn = win.querySelector('[data-action="minimize"]');
+        const maxBtn = win.querySelector('[data-action="maximize"]');
+
+        if (minBtn) {
+          minBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            win.classList.toggle('is-minimized');
+            playRetroTick(680, 0.03);
+          });
+        }
+
+        if (maxBtn) {
+          maxBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const title = win.dataset.windowTitle || 'window.view';
+            const bodyClone = win.querySelector('.mac-window-body').innerHTML;
+            openRetroModal(title, bodyClone);
+          });
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         J. DETAILED CONTENT MODAL DATA (Projects, Certifications, Blog PDFs)
+         ---------------------------------------------------------------------- */
+      const detailDatabase = {
+        'proj-homelab': {
+          title: '2026-01-15-homelab.html',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.6rem; margin-bottom: 0.65rem;">Homelab Network Topology &amp; SOC Lab</h3>
+            <p>Simulasi infrastruktur jaringan skala enterprise untuk pengujian keamanan, segmentasi lalu lintas, dan observabilitas sistem secara menyeluruh.</p>
+            <ul style="padding-left: 1.25rem; margin: 0.75rem 0 1rem;">
+              <li><strong>Perimeter &amp; Firewall:</strong> pfSense dengan aturan stateful filtering, NAT, dan isolasi zona DMZ.</li>
+              <li><strong>Core Routing &amp; Switching:</strong> MikroTik RouterOS dengan pembagian VLAN (Management, Server, Client, Lab) dan OSPF.</li>
+              <li><strong>IDS/IPS &amp; VPN:</strong> Suricata memantau anomali paket jaringan; WireGuard untuk remote administration terenkripsi.</li>
+              <li><strong>Monitoring:</strong> Zabbix &amp; Grafana memantau metrik CPU, bandwidth interface, dan alert uptime.</li>
+            </ul>
+            <div class="badge-list"><span class="tech-badge">pfSense</span><span class="tech-badge">MikroTik</span><span class="tech-badge">Suricata</span><span class="tech-badge">WireGuard</span><span class="tech-badge">Grafana</span></div>
+          `
+        },
+        'proj-laravel': {
+          title: '2026-02-20-cert-system.html',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.6rem; margin-bottom: 0.65rem;">Sistem Manajemen Sertifikat Digital Laravel</h3>
+            <p>Aplikasi web untuk mengelola siklus penerbitan sertifikat seminar, pelatihan, dan laboratorium secara otomatis dan terverifikasi.</p>
+            <ul style="padding-left: 1.25rem; margin: 0.75rem 0 1rem;">
+              <li><strong>Generator PDF &amp; QR Code:</strong> Pembuatan dokumen sertifikat otomatis dengan kode verifikasi unik SHA-256.</li>
+              <li><strong>Public Verification Endpoint:</strong> Halaman publik untuk memvalidasi keaslian nomor sertifikat secara instan.</li>
+              <li><strong>Role-Based Access Control:</strong> Pemisahan hak akses Administrator, Operator Event, dan Peserta.</li>
+              <li><strong>REST API &amp; Database:</strong> Dirancang menggunakan Laravel, MySQL, dan Tailwind CSS.</li>
+            </ul>
+            <div class="badge-list"><span class="tech-badge">Laravel</span><span class="tech-badge">PHP</span><span class="tech-badge">MySQL</span><span class="tech-badge">REST API</span><span class="tech-badge">Tailwind</span></div>
+          `
+        },
+        'proj-samp': {
+          title: '2026-03-10-samp-server.html',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.6rem; margin-bottom: 0.65rem;">Dedicated Server SA-MP Lokal &amp; Hardening</h3>
+            <p>Implementasi server game multiplayer San Andreas Multiplayer (SA-MP) berbasis Linux Debian dengan stabilitas tinggi dan proteksi jaringan.</p>
+            <ul style="padding-left: 1.25rem; margin: 0.75rem 0 1rem;">
+              <li><strong>Linux Daemon Management:</strong> Konfigurasi systemd service agar server otomatis restart saat terjadi crash.</li>
+              <li><strong>Mitigasi Serangan UDP:</strong> Penerapan rate-limiting dan aturan firewall iptables pada port 7777/UDP.</li>
+              <li><strong>Automated Backup:</strong> Skrip Bash + Cronjob untuk mencadangkan database pemain MySQL setiap 6 jam.</li>
+            </ul>
+            <div class="badge-list"><span class="tech-badge">Debian Linux</span><span class="tech-badge">iptables</span><span class="tech-badge">Bash</span><span class="tech-badge">MySQL</span></div>
+          `
+        },
+        'cert-mtcna': {
+          title: 'MTCNA_MikroTik_Certified_Network_Associate.cert',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">MikroTik Certified Network Associate (MTCNA)</h3>
+            <p class="font-mono-retro" style="font-size: 0.8rem;">ISSUER: MikroTik • TAHUN: 2025 • PEMEGANG: MOCHAMAD FAHRI SETIAWAN</p>
+            <p>Sertifikasi standar industri yang memvalidasi kemampuan konfigurasi RouterOS, static/dynamic routing, firewall filter &amp; NAT, QoS bandwidth management, bridging, dan wireless security.</p>
+          `
+        },
+        'cert-ccna': {
+          title: 'CCNA_Enterprise_Networking_Security.cert',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">CCNA: Enterprise Networking, Security &amp; Automation</h3>
+            <p class="font-mono-retro" style="font-size: 0.8rem;">ISSUER: Cisco Networking Academy • TAHUN: 2025</p>
+            <p>Penguasaan arsitektur jaringan skala besar meliputi OSPFv2 single/multi-area, Access Control Lists (ACL), NAT, VPN konsep, serta mitigasi ancaman layer 2 &amp; layer 3.</p>
+          `
+        },
+        'cert-netsec': {
+          title: 'Junior_Network_Security_Analyst.cert',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Junior Network Security Analyst</h3>
+            <p class="font-mono-retro" style="font-size: 0.8rem;">BIDANG: Network Defense &amp; Packet Analysis • TAHUN: 2024</p>
+            <p>Kompetensi dalam pemindaian kerentanan jaringan (Nmap), inspeksi lalu lintas paket (Wireshark), konfigurasi IDS/IPS, serta pengamanan layanan server.</p>
+          `
+        },
+        'cert-linux': {
+          title: 'Linux_System_Administration_Docker.cert',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Linux System Administration &amp; Containerization</h3>
+            <p class="font-mono-retro" style="font-size: 0.8rem;">BIDANG: SysAdmin &amp; DevOps Essentials • TAHUN: 2024</p>
+            <p>Administrasi sistem Debian/Ubuntu, manajemen user &amp; permission, penulisan skrip otomasi Bash, reverse proxy Nginx, dan deployment Docker Compose.</p>
+          `
+        },
+        'time-ti': {
+          title: 'S1_Teknik_Informatika.folder',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Mahasiswa S1 Teknik Informatika</h3>
+            <p class="font-mono-retro" style="font-size: 0.8rem;">MOCHAMAD FAHRI SETIAWAN • 2023 – SEKARANG</p>
+            <p>Menempuh pendidikan sarjana Teknik Informatika dengan fokus mendalam pada Jaringan Komputer, Keamanan Siber (Network Security), Sistem Operasi Linux, dan Rekayasa Perangkat Lunak Web.</p>
+          `
+        },
+        'time-lab': {
+          title: 'Asisten_Lab_Jaringan_SysAdmin.folder',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Asisten Laboratorium Jaringan &amp; Administrasi Sistem</h3>
+            <p class="font-mono-retro" style="font-size: 0.8rem;">LABORATORIUM TEKNIK INFORMATIKA • 2024 – SEKARANG</p>
+            <p>Membimbing mahasiswa dalam praktikum subnetting, konfigurasi router MikroTik/Cisco, instalasi server Debian, layanan DNS/DHCP, serta troubleshooting topologi jaringan.</p>
+          `
+        },
+        'blog-pfsense': {
+          title: '2026-04-07-pfsense-suricata.pdf',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Membangun IDS/IPS Suricata di pfSense</h3>
+            <p class="font-mono-retro" style="font-size: 0.78rem;">AUTHOR: Mochamad Fahri Setiawan • 07 April 2026</p>
+            <p><strong>1. Instalasi Paket:</strong> Pasang paket <code>suricata</code> melalui System &gt; Package Manager di pfSense.</p>
+            <p><strong>2. Konfigurasi Ruleset:</strong> Aktifkan ETOpen Emerging Threats rules dan pilih kategori <code>emerging-scan.rules</code> untuk mendeteksi aktivitas reconnaissance.</p>
+            <p><strong>3. Pengujian:</strong> Jalankan <code>nmap -sS -p 1-1000 &lt;target-ip&gt;</code> dari mesin penguji dan verifikasi alert yang muncul pada tab Alerts Suricata.</p>
+          `
+        },
+        'blog-ctf': {
+          title: '2026-04-04-ctf-packet-forensic.pdf',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Writeup CTF: Analisis PCAP &amp; DNS Exfiltration</h3>
+            <p class="font-mono-retro" style="font-size: 0.78rem;">AUTHOR: Mochamad Fahri Setiawan • 04 April 2026</p>
+            <p>Saat menganalisis file <code>capture.pcap</code>, ditemukan lonjakan query DNS TXT dan subdomain panjang berpola Base64.</p>
+            <p>Dengan perintah <code>tshark -r capture.pcap -Y "dns.qry.name contains lab.local" -T fields -e dns.qry.name</code>, potongan payload berhasil digabungkan dan didekode menjadi flag akhir.</p>
+          `
+        },
+        'blog-ospf': {
+          title: '2026-03-28-mikrotik-ospf-failover.pdf',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Dynamic Routing OSPF &amp; Auto-Failover MikroTik</h3>
+            <p class="font-mono-retro" style="font-size: 0.78rem;">AUTHOR: Mochamad Fahri Setiawan • 28 Maret 2026</p>
+            <p>Penggunaan static route pada topologi multi-router sering menyulitkan saat jalur utama terputus. Dengan mengaktifkan OSPF Backbone (Area 0.0.0.0) dan mengatur cost interface secara tepat, router otomatis mengalihkan trafik ke link cadangan dalam hitungan detik.</p>
+          `
+        },
+        'blog-hardening': {
+          title: '2026-03-19-debian-ssh-hardening.pdf',
+          html: `
+            <h3 class="font-heading" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Checklist Hardening Server Debian</h3>
+            <p class="font-mono-retro" style="font-size: 0.78rem;">AUTHOR: Mochamad Fahri Setiawan • 19 Maret 2026</p>
+            <ul style="padding-left: 1.25rem;">
+              <li>Nonaktifkan <code>PermitRootLogin no</code> dan <code>PasswordAuthentication no</code> pada <code>/etc/ssh/sshd_config</code>.</li>
+              <li>Gunakan autentikasi kunci publik Ed25519.</li>
+              <li>Aktifkan firewall UFW dan hanya buka port esensial (SSH, HTTP/HTTPS).</li>
+              <li>Pasang <code>fail2ban</code> untuk memblokir IP yang gagal autentikasi berulang kali.</li>
+            </ul>
+          `
+        }
+      };
+
+      document.querySelectorAll('.open-detail-btn').forEach((btn) => {
+        const handler = (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.detailId;
+          const item = detailDatabase[id];
+          if (item) {
+            openRetroModal(item.title, item.html);
+          }
+        };
+        btn.addEventListener('click', handler);
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handler(e);
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         K. FINDER FILTER TABS (Certifications & Timeline)
+         ---------------------------------------------------------------------- */
+      const finderTabs = document.querySelectorAll('.finder-tab');
+      const finderRows = document.querySelectorAll('#finder-list .finder-row');
+      const finderCount = document.getElementById('finder-count');
+
+      finderTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          finderTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const filter = tab.dataset.filter;
+          let visibleCount = 0;
+          finderRows.forEach((row) => {
+            const match = filter === 'all' || row.dataset.category === filter;
+            row.style.display = match ? 'grid' : 'none';
+            if (match) visibleCount++;
+          });
+          finderCount.textContent = `${visibleCount} items • 256 MB available`;
+          playRetroTick(740, 0.03);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         L. DRAGGABLE & Z-INDEX STACKABLE BLOG WINDOWS (Desktop & Touch)
+         ---------------------------------------------------------------------- */
+      const blogCards = document.querySelectorAll('.blog-card-draggable');
+      const resetBlogBtn = document.getElementById('reset-blog-windows');
+      let topZIndex = 10;
+
+      blogCards.forEach((card) => {
+        const titleBar = card.querySelector('.mac-titlebar');
+
+        // Bring clicked card to front
+        card.addEventListener('mousedown', () => {
+          topZIndex++;
+          card.style.zIndex = String(topZIndex);
+        });
+
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = 0;
+        let origTop = 0;
+
+        function startDrag(clientX, clientY) {
+          if (window.innerWidth < 900) return; // Stacked layout on mobile
+          isDragging = true;
+          topZIndex++;
+          card.style.zIndex = String(topZIndex);
+          startX = clientX;
+          startY = clientY;
+          origLeft = card.offsetLeft;
+          origTop = card.offsetTop;
+        }
+
+        function moveDrag(clientX, clientY) {
+          if (!isDragging) return;
+          const dx = clientX - startX;
+          const dy = clientY - startY;
+          card.style.left = `${origLeft + dx}px`;
+          card.style.top = `${origTop + dy}px`;
+        }
+
+        function endDrag() {
+          isDragging = false;
+        }
+
+        titleBar.addEventListener('mousedown', (e) => {
+          if (e.target.classList.contains('mac-dot')) return;
+          startDrag(e.clientX, e.clientY);
+        });
+
+        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY), { passive: true });
+        window.addEventListener('mouseup', endDrag);
+
+        titleBar.addEventListener('touchstart', (e) => {
+          if (e.target.classList.contains('mac-dot')) return;
+          const touch = e.touches[0];
+          startDrag(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+          const touch = e.touches[0];
+          moveDrag(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        window.addEventListener('touchend', endDrag);
+      });
+
+      resetBlogBtn.addEventListener('click', () => {
+        blogCards.forEach((card) => {
+          card.style.left = '';
+          card.style.top = '';
+          card.style.zIndex = '';
+        });
+        playRetroTick(850, 0.04);
+        showToast('Window positions restored.');
+      });
+
+      /* ----------------------------------------------------------------------
+         M. MINI RETRO TERMINAL (`guest@portfolio:~$`) & PIXEL CONFETTI
+         ---------------------------------------------------------------------- */
+      const terminalForm = document.getElementById('terminal-form');
+      const terminalInput = document.getElementById('terminal-input');
+      const terminalOutput = document.getElementById('terminal-output');
+      const terminalScreen = document.getElementById('terminal-screen');
+
+      function spawnPixelConfetti() {
+        if (prefersReducedMotion) return;
+        for (let i = 0; i < 42; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'pixel-confetti';
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.top = `-12px`;
+          piece.style.background = i % 2 === 0 ? '#000000' : '#ffffff';
+          piece.style.borderColor = i % 2 === 0 ? '#ffffff' : '#000000';
+          document.body.appendChild(piece);
+
+          const fallDuration = 1200 + Math.random() * 1200;
+          const drift = (Math.random() - 0.5) * 140;
+          piece.animate([
+            { transform: 'translate(0, 0) rotate(0deg)' },
+            { transform: `translate(${drift}px, 102vh) rotate(360deg)` }
+          ], {
+            duration: fallDuration,
+            easing: 'steps(16)'
+          }).onfinish = () => piece.remove();
+        }
+      }
+
+      const terminalCommands = {
+        help: [
+          'Available commands:',
+          '  whoami        - Identitas & latar belakang akademik',
+          '  skills        - Ringkasan kompetensi teknis',
+          '  projects      - Daftar proyek unggulan',
+          '  contact       - Informasi kontak & sosial media',
+          '  sudo hire-me  - [EASTER EGG] Jalankan protokol rekrutmen',
+          '  clear         - Bersihkan output terminal'
+        ],
+        whoami: [
+          'NAMA    : MOCHAMAD FAHRI SETIAWAN',
+          'JURUSAN : TEKNIK INFORMATIKA',
+          'ROLE    : Network Security | SysAdmin | Network Engineer | Full Stack Dev'
+        ],
+        skills: [
+          '[1] Network Security : pfSense, iptables, Snort/Suricata, WireGuard, Nmap, Wireshark',
+          '[2] SysAdmin         : Debian/Ubuntu, Windows Server, Bash, Docker, Nginx, Zabbix/Grafana',
+          '[3] Network Engineer : Cisco, MikroTik, VLAN, OSPF/BGP, Subnetting, DNS/DHCP',
+          '[4] Full Stack Dev   : Laravel, PHP, JavaScript, MySQL/PostgreSQL, REST API, Tailwind'
+        ],
+        projects: [
+          '-> Homelab Network Topology (pfSense + MikroTik + Suricata + Grafana)',
+          '-> Sistem Manajemen Sertifikat Digital (Laravel + MySQL + QR Verification)',
+          '-> Dedicated Server SA-MP Lokal (Debian Linux + iptables + Auto-Backup)'
+        ],
+        contact: [
+          'Email    : fahri.setiawan@example.com',
+          'GitHub   : github.com/mochamadfahri',
+          'LinkedIn : linkedin.com/in/mochamad-fahri-setiawan'
+        ]
+      };
+
+      function appendTerminalLines(lines) {
+        lines.forEach((line, i) => {
+          setTimeout(() => {
+            const div = document.createElement('div');
+            div.textContent = line;
+            terminalOutput.appendChild(div);
+            terminalScreen.scrollTop = terminalScreen.scrollHeight;
+            playRetroTick(700 + i * 35, 0.015);
+          }, prefersReducedMotion ? 0 : i * 65);
+        });
+      }
+
+      function executeCommand(rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        const promptEcho = document.createElement('div');
+        promptEcho.innerHTML = `<span style="opacity:0.75;">guest@portfolio:~$</span> ${rawCmd}`;
+        terminalOutput.appendChild(promptEcho);
+
+        if (!cmd) return;
+
+        if (cmd === 'clear') {
+          terminalOutput.innerHTML = '';
+          return;
+        }
+
+        if (cmd === 'sudo hire-me') {
+          appendTerminalLines([
+            '[sudo] password for guest: ********',
+            'ACCESS GRANTED! Mengaktifkan mode kolaborasi...',
+            '>>> Terima kasih! Silakan hubungi Mochamad Fahri Setiawan via Email / LinkedIn! <<<'
+          ]);
+          spawnPixelConfetti();
+          showToast('ACCESS GRANTED: Ready for Collaboration!');
+          return;
+        }
+
+        if (terminalCommands[cmd]) {
+          appendTerminalLines(terminalCommands[cmd]);
+        } else {
+          appendTerminalLines([`bash: ${cmd}: command not found. Ketik 'help' untuk bantuan.`]);
+        }
+      }
+
+      terminalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = terminalInput.value;
+        terminalInput.value = '';
+        executeCommand(val);
+      });
+
+      document.querySelectorAll('.cmd-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cmd = chip.dataset.cmd;
+          executeCommand(cmd);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         N. COPY EMAIL CLIPBOARD (Using document.execCommand('copy') fallback)
+         ---------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'fahri.setiawan@example.com';
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Email disalin: ${email}`);
+        } catch (err) {
+          showToast(`Email: ${email}`);
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      /* ----------------------------------------------------------------------
+         O. PIXEL RIPPLE ON EMPTY BACKGROUND CLICKS
+         ---------------------------------------------------------------------- */
+      document.addEventListener('click', (e) => {
+        if (prefersReducedMotion) return;
+        const interactiveTarget = e.target.closest('a, button, input, .mac-window, .finder-row');
+        if (!interactiveTarget) {
+          const ripple = document.createElement('div');
+          ripple.className = 'pixel-ripple';
+          ripple.style.left = `${e.clientX}px`;
+          ripple.style.top = `${e.clientY}px`;
+          document.body.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 280);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
